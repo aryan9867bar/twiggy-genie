@@ -2,8 +2,8 @@
 
 Order food by chatting, from Genie's web app or from any MCP client, with diet, allergy and budget rules enforced in code.
 
-- **Live app:** ADD_YOUR_LIVE_URL
-- **MCP endpoint:** ADD_YOUR_LIVE_URL/mcp
+- **Live app:** [https://twiggy-genie-o8ln.onrender.com](https://twiggy-genie-o8ln.onrender.com/)
+- **MCP endpoint:** [https://twiggy-genie-o8ln.onrender.com/mcp](https://twiggy-genie-o8ln.onrender.com/mcp)
 - **Design and trade-offs:** [ARCHITECTURE.md](ARCHITECTURE.md)
 
 One Python service (FastAPI) holds the Commerce API, the MCP server and the web page. Genie calls the same MCP endpoint as outside clients.
@@ -59,7 +59,7 @@ npx @modelcontextprotocol/inspector --cli http://localhost:8000/mcp --transport 
 **Claude Desktop** (`claude_desktop_config.json`, needs Node)
 
 ```json
-{"mcpServers": {"twiggy": {"command": "npx", "args": ["-y", "mcp-remote", "https://YOUR-APP/mcp", "--header", "Authorization: Bearer twg_..."]}}}
+{"mcpServers": {"twiggy": {"command": "npx", "args": ["-y", "mcp-remote", "https://twiggy-genie-o8ln.onrender.com/mcp", "--header", "Authorization: Bearer twg_..."]}}}
 ```
 
 | Tool | What it does |
@@ -78,7 +78,7 @@ npx @modelcontextprotocol/inspector --cli http://localhost:8000/mcp --transport 
 ```bash
 python -m evals.run_evals                                  # all 40 intents, private server and database
 python -m evals.run_evals --limit 25 --pause 20            # slower, for free LLM tiers
-python -m evals.run_evals --url https://YOUR-APP           # against the live app
+python -m evals.run_evals --url https://twiggy-genie-o8ln.onrender.com           # against the live app
 ```
 
 Each intent runs end to end over HTTP: message, follow-up if needed, preview, "yes", order. Results are judged against the raw dataset files, not by the app's own guardrail code.
@@ -145,7 +145,7 @@ In 15 intents the exact dish is unsafe or not sold in that city (for example, no
 python -m pytest -q
 ```
 
-78 tests cover the rules, isolation between users, the confirmation flow under parallel calls, both MCP protocol generations, multi-turn chat, allergies mentioned after a dish is already in the cart, and a scripted hostile LLM that tries to order without consent, add allergens and go over budget. Set `TEST_DATABASE_URL` to run them on Postgres.
+79 tests cover the rules, isolation between users, the confirmation flow under parallel calls, both MCP protocol generations, multi-turn chat, allergies mentioned after a dish is already in the cart, and a scripted hostile LLM that tries to order without consent, add allergens and go over budget. Set `TEST_DATABASE_URL` to run them on Postgres.
 
 ## Feature status
 

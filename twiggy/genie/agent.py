@@ -150,6 +150,14 @@ class Turn:
         if is_yes(text):
             if self.box.cart["items"]:
                 return await self._preview("Here is the order first.")
+            if len(state["options"]) == 1:  # a yes to the only dish on offer; it still needs a yes to the preview
+                only = state["options"][0]
+                self.box.cap = state["limits"]["max_price"]
+                planner = RulePlanner(self.user, self.box, state, nl.Request())
+                await self.say(
+                    await planner.add(only["dish_id"], only["name"], state.pop("wanted_quantity", None) or 1)
+                )
+                return await self._preview("") if self.box.cart["items"] else None
             if state["options"]:
                 return await self.say("Which one? Say the first one, the second one, or a dish name.")
             return await self.say("There is nothing to confirm yet. What would you like to eat?")

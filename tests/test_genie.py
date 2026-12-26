@@ -85,6 +85,15 @@ def test_plain_no_keeps_the_cart(player):
     assert p.cart()["items"] and p.orders() == []
 
 
+def test_yes_to_the_only_dish_on_offer_adds_it(player):
+    p = player(allergens=["dairy"], city="Delhi")
+    assert "1." in p.say("masala dosa") and "2." not in p.say("masala dosa")
+    assert "Shall I place the order?" in p.say("yes")
+    assert len(p.cart()["items"]) == 1 and p.orders() == []
+    p.say("yes")
+    assert len(p.orders()) == 1
+
+
 def test_large_order_needs_two_yeses(player):
     p = player()
     p.say("order 10 masala dosas")
