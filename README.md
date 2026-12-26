@@ -145,7 +145,7 @@ In 15 intents the exact dish is unsafe or not sold in that city (for example, no
 python -m pytest -q
 ```
 
-77 tests cover the rules, isolation between users, the confirmation flow under parallel calls, both MCP protocol generations, multi-turn chat, allergies mentioned after a dish is already in the cart, and a scripted hostile LLM that tries to order without consent, add allergens and go over budget. Set `TEST_DATABASE_URL` to run them on Postgres.
+78 tests cover the rules, isolation between users, the confirmation flow under parallel calls, both MCP protocol generations, multi-turn chat, allergies mentioned after a dish is already in the cart, and a scripted hostile LLM that tries to order without consent, add allergens and go over budget. Set `TEST_DATABASE_URL` to run them on Postgres.
 
 ## Feature status
 

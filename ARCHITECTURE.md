@@ -111,7 +111,7 @@ The cost is that honest descriptions are not shown either.
 | Stateless MCP | Restarts do not break clients | No server-initiated messages |
 | Bearer tokens | Required by the tests, simple | No OAuth sign-in |
 | Catalogue in memory | Fast search | Menu edits need a restart |
-| Status from elapsed time | A sleeping server catches up at the next read | Not a real kitchen |
+| Status from elapsed time | A sleeping server catches up at the next read, and the simulator needs no database query while no order is moving | Not a real kitchen |
 | SQLite locally, Postgres live | No local setup | Two databases; the tests run on both |
 | Rate limits in memory | No Redis | Correct for one process only |
 | No delivery fee | The price shown is the price paid, so limits are exact | Less realistic |

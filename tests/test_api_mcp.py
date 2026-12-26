@@ -265,3 +265,19 @@ def test_lifecycle_and_cancel(player, monkeypatch):
     assert p.tool("cancel_order", order_id=order["order_id"])[1]["code"] == "CANNOT_CANCEL"
     stream = p.http.get(f"/api/orders/{order['order_id']}/events", headers=p.headers).text
     assert "DELIVERED" in stream
+
+
+def test_simulator_rests_when_no_order_is_moving(player, monkeypatch):
+    from twiggy import config, orders
+
+    p = player()
+    p.tool("add_to_cart", dish_id="D0001")
+    preview, _ = p.tool("preview_order")
+    order, _ = p.tool("place_order", confirmation_id=preview["confirmation_id"])
+    orders.advance_orders()
+    assert orders.orders_moving.is_set()
+    monkeypatch.setattr(config, "SIM_STEP_SECONDS", 0.0001)  # every order is delivered at once
+    orders.advance_orders()
+    orders.advance_orders()
+    assert not orders.orders_moving.is_set()
+    assert p.tool("track_order", order_id=order["order_id"])[0]["status"] == "DELIVERED"

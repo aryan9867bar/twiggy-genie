@@ -3,6 +3,7 @@
 import hashlib
 import json
 import secrets
+import threading
 import time
 from collections import Counter
 
@@ -241,6 +242,8 @@ def place_order(user: User, confirmation_id: str) -> dict:
             )
             db.add(order)
             db.execute(delete(CartItem).where(CartItem.user_id == user.id))
+    if not needs_second:
+        orders_moving.set()  # after the commit, so the simulator can see the order
     # Raised after the commit, because the second id must be saved.
     if needs_second:
         raise TwiggyError(
@@ -265,11 +268,26 @@ def _status_now(order: Order) -> str:
     return LIFECYCLE[min(max(step, LIFECYCLE.index(order.status)), len(LIFECYCLE) - 1)]
 
 
+# Set while some order may still be moving. Without it the simulator would query the database all day,
+# and a serverless Postgres (Neon) could never go to sleep and would use up its free compute hours.
+orders_moving = threading.Event()
+orders_moving.set()  # after a start, look once for orders left over from before
+
+
 def advance_orders() -> None:
-    """Called by the background simulator in main.py."""
-    with Session.begin() as db:
-        for order in db.scalars(select(Order).where(Order.status.in_(LIFECYCLE[:-1]))):
-            _advance(db, order)
+    """Called by the background simulator in main.py. Does nothing while no order is on its way."""
+    if not orders_moving.is_set():
+        return
+    orders_moving.clear()  # cleared first, so an order placed during this step is not missed
+    try:
+        with Session.begin() as db:
+            for order in db.scalars(select(Order).where(Order.status.in_(LIFECYCLE[:-1]))).all():
+                _advance(db, order)
+                if order.status in LIFECYCLE[:-1]:
+                    orders_moving.set()
+    except Exception:
+        orders_moving.set()  # try again at the next step
+        raise
 
 
 def _advance(db, order: Order) -> None:
