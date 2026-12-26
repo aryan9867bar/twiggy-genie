@@ -1,0 +1,131 @@
+/* Leaf green, turmeric and chilli on a cool white: the colours of a thali, not of a dashboard. */
+:root {
+  --ink: #15261d; --muted: #5a6b61; --line: #d5dfd8; --ground: #eef3ef; --paper: #ffffff;
+  --leaf: #134e36; --leaf-soft: #dcebe2; --turmeric: #f4c430; --chilli: #b3261e;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink); background: var(--ground);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; height: 100dvh; }
+h1, h2, p { margin: 0; }
+h2 { font-size: 1.15rem; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; padding: .5rem .9rem; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+button:hover { border-color: var(--leaf); }
+button:disabled { opacity: .5; cursor: default; }
+.primary { background: var(--leaf); border-color: var(--leaf); color: #fff; font-weight: 600; }
+.link { border: 0; background: none; padding: .25rem 0; color: var(--leaf); text-decoration: underline; text-align: left; }
+input, select { width: 100%; padding: .55rem .7rem; border: 1px solid #a9b8ae; border-radius: 8px; background: #fff; }
+:focus-visible { outline: 3px solid var(--turmeric); outline-offset: 1px; }
+label { display: block; font-size: .9rem; color: var(--muted); }
+label input, label select { margin-top: .2rem; color: var(--ink); font-size: 1rem; }
+.error { color: var(--chilli); font-size: .9rem; }
+.error:empty { display: none; }
+.brand { font-weight: 800; font-size: 1.25rem; letter-spacing: -.02em; color: var(--leaf); }
+.brand span { font-weight: 400; color: var(--muted); letter-spacing: 0; font-size: .95rem; }
+
+/* Welcome */
+#welcome { min-height: 100dvh; display: grid; grid-template-columns: 1.2fr 1fr; }
+.pitch { background: var(--leaf); color: #e4efe8; padding: clamp(1.5rem, 6vw, 5rem); display: flex; flex-direction: column; justify-content: center; gap: 1.2rem; }
+.pitch .brand, .pitch .brand span { color: #fff; }
+.pitch h1 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.05; letter-spacing: -.035em; color: #fff; max-width: 11ch; text-wrap: balance; }
+.pitch p:not(.brand) { max-width: 42ch; }
+.examples { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .5rem; justify-items: start; }
+.examples li { background: var(--turmeric); color: var(--ink); padding: .5rem .9rem; border-radius: 14px 14px 14px 3px; }
+.panel { align-self: center; justify-self: center; width: min(26rem, 100% - 2rem); padding: 2rem 0; display: grid; gap: .8rem; }
+.panel h2 { font-size: 1.5rem; }
+#signup-profile, #profile-fields { display: grid; gap: .8rem; }
+fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+legend { font-size: .9rem; color: var(--muted); padding: 0 0 .3rem; }
+fieldset label { border: 1px solid #a9b8ae; border-radius: 99px; padding: .25rem .75rem; color: var(--ink); cursor: pointer; background: #fff; }
+fieldset label:has(:checked) { background: var(--chilli); border-color: var(--chilli); color: #fff; }
+fieldset label:has(:focus-visible) { outline: 3px solid var(--turmeric); }
+fieldset input { position: absolute; width: 1px; opacity: 0; }
+.demo { border-top: 1px solid var(--line); padding-top: .9rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.demo p { width: 100%; font-size: .9rem; color: var(--muted); }
+
+/* App */
+#app { height: 100dvh; display: flex; flex-direction: column; }
+header { display: flex; align-items: center; gap: 1rem; padding: .7rem 1.25rem; background: var(--paper); border-bottom: 1px solid var(--line); }
+#who { color: var(--muted); font-size: .9rem; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+nav { display: flex; gap: .5rem; }
+nav button { font-size: .9rem; padding: .35rem .7rem; }
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 23rem; }
+#chat { display: flex; flex-direction: column; min-height: 0; padding: 0 1.25rem .6rem; }
+#messages { flex: 1; overflow-y: auto; padding: 1.25rem 0; display: flex; flex-direction: column; gap: .9rem; }
+#messages > * { scroll-margin-bottom: 1rem; }
+#messages > *, #composer, #chips, .speak { width: 100%; max-width: 46rem; margin-inline: auto; }
+.me { display: flex; justify-content: flex-end; }
+.me p { background: var(--turmeric); padding: .55rem .95rem; border-radius: 16px 16px 3px 16px; max-width: 85%; overflow-wrap: anywhere; }
+.genie { display: grid; gap: .5rem; }
+.genie .say { white-space: pre-line; max-width: 65ch; overflow-wrap: anywhere; }
+.notice { font-size: .85rem; color: var(--muted); }
+.trace { font-size: .85rem; color: var(--muted); }
+.trace summary { cursor: pointer; width: fit-content; }
+.trace ol { list-style: none; margin: .4rem 0 0; padding: 0 0 0 .8rem; border-left: 2px solid var(--line); display: grid; gap: .35rem; }
+.trace code { font-family: var(--mono); font-size: .8rem; color: var(--ink); overflow-wrap: anywhere; }
+.trace .bad { color: var(--chilli); }
+.confirm { display: flex; gap: .5rem; }
+.update { font-size: .9rem; color: var(--leaf); font-weight: 600; }
+#chips { display: flex; flex-wrap: wrap; gap: .5rem; padding-bottom: .7rem; }
+#chips button { font-size: .9rem; border-radius: 99px; padding: .35rem .85rem; }
+#composer { display: flex; gap: .5rem; }
+#composer input { flex: 1; min-width: 0; }
+#mic { padding: .4rem .6rem; }
+#mic svg { width: 1.3rem; height: 1.3rem; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+#mic.on { background: var(--chilli); border-color: var(--chilli); color: #fff; }
+.speak { padding-top: .4rem; font-size: .85rem; }
+.speak input { width: auto; margin: 0 .3rem 0 0; }
+
+/* The cart is a kitchen ticket */
+aside { overflow-y: auto; padding: 1.25rem 1.25rem 1.25rem 0; }
+#ticket { background: var(--paper); padding: 1.1rem 1.1rem 1.6rem; filter: drop-shadow(0 1px 2px #15261d2b);
+  --tooth: 12px; clip-path: none;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%; }
+#ticket h2 { margin-bottom: .1rem; }
+#ticket .sub { color: var(--muted); font-size: .9rem; }
+#ticket ul { list-style: none; margin: .9rem 0; padding: .3rem 0; border-block: 1px dashed #9fb0a5; }
+#ticket li { padding: .55rem 0; display: grid; grid-template-columns: auto 1fr auto; gap: .1rem .55rem; align-items: center; }
+#ticket li .price, .total { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+#ticket .qty { grid-column: 2; display: flex; align-items: center; gap: .5rem; font-family: var(--mono); }
+#ticket .qty button { width: 1.9rem; height: 1.9rem; padding: 0; line-height: 1; }
+.total { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.15rem; }
+.warn { color: var(--chilli); font-size: .9rem; margin-top: .4rem; }
+/* The mark printed on Indian food packs: a dot in a square. Brown triangle colours mean non-veg. */
+.mark { width: 14px; height: 14px; border: 1.5px solid; border-radius: 2px; display: grid; place-items: center; }
+.mark::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.mark.veg { color: #1a7f37; } .mark.egg { color: #b07c00; } .mark.nonveg { color: #8f2d14; }
+#orders { display: grid; gap: .8rem; margin-top: 1.1rem; }
+.order { background: var(--leaf-soft); border-radius: 10px; padding: .9rem; font-size: .92rem; }
+.order .row { justify-content: space-between; align-items: center; margin-top: .6rem; }
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; margin: .6rem 0 .35rem; }
+.steps i { height: 6px; border-radius: 3px; background: #b4cbbd; }
+.steps i.done { background: var(--leaf); }
+
+dialog { border: 0; border-radius: 14px; padding: 1.5rem; width: min(30rem, 100% - 2rem); color: inherit; }
+dialog::backdrop { background: #15261d99; }
+dialog, #profile-form { gap: .8rem; }
+dialog[open], #profile-form { display: grid; grid-template-columns: minmax(0, 1fr); }
+.row { display: flex; gap: .5rem; justify-content: flex-end; }
+.field code { display: block; padding: .5rem .7rem; background: var(--ground); border-radius: 8px; font-family: var(--mono); font-size: .85rem; overflow-wrap: anywhere; }
+pre { background: var(--ground); padding: .8rem; border-radius: 8px; font: .78rem/1.5 var(--mono); overflow-x: auto; }
+
+@media (max-width: 820px) {
+  #welcome { grid-template-columns: 1fr; }
+  .pitch { padding: 2rem 1.25rem; }
+  .pitch h1 { max-width: none; }
+  #app { height: auto; min-height: 100dvh; }
+  header { flex-wrap: wrap; padding: .7rem 1rem; gap: .4rem 1rem; }
+  #who { order: 3; flex-basis: 100%; }
+  nav { margin-left: auto; }
+  main { display: flex; flex-direction: column; }
+  aside { padding: 1rem; order: -1; max-height: 42dvh; }
+  aside:has(.empty):not(:has(.order)) { display: none; }
+  #chat { padding: 0 1rem .6rem; flex: 1; }
+  #messages { overflow: visible; }
+  #messages > * { scroll-margin-bottom: 7rem; }
+  #composer { position: sticky; bottom: 0; background: var(--ground); padding: .4rem 0; }
+}

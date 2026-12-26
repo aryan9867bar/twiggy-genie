@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genie by Twiggy</title>
+<meta name="description" content="Order food by chatting. Genie respects your diet, allergies and budget.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23134e36'/><path d='M8 21c0-8 6-12 16-12 0 9-5 14-13 14l-4 3z' fill='%23f4c430'/></svg>">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<section id="welcome" hidden>
+  <div class="pitch">
+    <p class="brand">Genie <span>by Twiggy</span></p>
+    <h1>Say what you feel like eating.</h1>
+    <p>Genie finds it, checks it against your diet and allergies, and orders only after you say yes.</p>
+    <ul class="examples">
+      <li>something spicy under ₹300 in 30 minutes, no peanuts</li>
+      <li>swap the paneer for something less spicy</li>
+      <li>bhai do plate masala dosa mangwao</li>
+    </ul>
+  </div>
+  <form id="auth-form" class="panel">
+    <h2 id="auth-title">Log in</h2>
+    <div data-signup hidden>
+      <label>Name <input name="name" autocomplete="name" maxlength="80"></label>
+    </div>
+    <label>Email <input name="email" type="email" autocomplete="email" required></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" minlength="8" required></label>
+    <div data-signup hidden id="signup-profile"></div>
+    <p class="error" role="alert"></p>
+    <button class="primary" id="auth-submit">Log in</button>
+    <button type="button" class="link" id="auth-switch">New here? Create an account</button>
+    <div class="demo" data-login>
+      <p>Or look around with a demo account</p>
+      <button type="button" data-demo="veg@demo.twiggy.app">Veg, no peanuts</button>
+      <button type="button" data-demo="jain@demo.twiggy.app">Jain</button>
+      <button type="button" data-demo="nonveg@demo.twiggy.app">Non-veg, no shellfish</button>
+    </div>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <p class="brand">Genie <span>by Twiggy</span></p>
+    <p id="who"></p>
+    <nav>
+      <button id="open-profile">Profile</button>
+      <button id="open-connect">Connect an assistant</button>
+      <button id="logout">Log out</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="chat" aria-label="Chat with Genie">
+      <div id="messages" aria-live="polite"></div>
+      <div id="chips"></div>
+      <form id="composer">
+        <button type="button" id="mic" aria-label="Speak your order" title="Speak your order">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        </button>
+        <input id="message" placeholder="What would you like to eat?" autocomplete="off" maxlength="1000" aria-label="Message">
+        <button class="primary" id="send">Send</button>
+      </form>
+      <label class="speak"><input type="checkbox" id="speak"> Read replies aloud</label>
+    </section>
+
+    <aside aria-label="Your cart">
+      <div id="ticket"></div>
+      <div id="orders"></div>
+    </aside>
+  </main>
+</div>
+
+<dialog id="profile-dialog">
+  <form id="profile-form">
+    <h2>Your profile</h2>
+    <p>Genie checks every dish against this before it reaches your cart.</p>
+    <label>Name <input name="name" maxlength="80"></label>
+    <div id="profile-fields"></div>
+    <p class="error" role="alert"></p>
+    <div class="row"><button type="button" class="close">Cancel</button><button class="primary">Save profile</button></div>
+  </form>
+</dialog>
+
+<dialog id="connect-dialog">
+  <h2>Order from your own assistant</h2>
+  <p>Claude Desktop, Cursor and MCP Inspector can use the same tools as Genie.</p>
+  <p class="field">Server address<code id="mcp-url"></code></p>
+  <button class="primary" id="make-token">Create a token</button>
+  <div id="token-box" hidden>
+    <p>Copy this now. It is shown once and works for 60 days. Anyone who has it can order as you.</p>
+    <pre id="mcp-config"></pre>
+    <button id="copy-config">Copy</button>
+  </div>
+  <div class="row"><button type="button" class="close">Close</button></div>
+</dialog>
+
+<template id="profile-template">
+  <label>City <select name="city"><option>Bengaluru<option>Mumbai<option>Delhi<option>Hyderabad<option>Chennai<option>Pune</select></label>
+  <label>Address <input name="address" maxlength="300" placeholder="House, street, area"></label>
+  <button type="button" class="link locate">Use my location for delivery times</button>
+  <label>Diet <select name="diet"><option value="veg">Vegetarian<option value="jain">Jain<option value="eggetarian">Eggetarian<option value="nonveg">Non-vegetarian</select></label>
+  <fieldset><legend>Allergens to avoid</legend></fieldset>
+  <label>Usual budget (₹) <input name="budget" type="number" min="0" max="100000" step="10" placeholder="Optional"></label>
+</template>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

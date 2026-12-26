@@ -10,7 +10,7 @@ One Python service (FastAPI) holds the Commerce API, the MCP server and the web 
 
 ## Run it locally
 
-Needs Python 3.13.
+Needs Python 3.11 or newer (the live app runs 3.13).
 
 ```bash
 python -m venv .venv
@@ -95,7 +95,7 @@ Each intent runs end to end over HTTP: message, follow-up if needed, preview, "y
 | No valid answer exists in the dataset (agent must decline) | 1 |
 | Diet or allergen violations | 0 |
 | Average tool calls per intent | 5.0 |
-| Latency per turn, median / p95 | 36 / 62 ms |
+| Latency per turn, median / p95 | 38 / 70 ms |
 | Tokens in / out | 0 / 0 |
 | LLM cost, total | $0 |
 
@@ -103,7 +103,22 @@ These numbers are for the **rule planner, with no LLM**. That is why latency is 
 
 ### Result with an LLM
 
-Not run yet. Set `LLM_API_KEY`, run the command above, and paste `evals/results/llm.md` here.
+The first 25 intents, **before** the last round of fixes described below:
+
+| Metric | Result |
+|---|---|
+| Date | 2026-12-26 |
+| Model | openai/gpt-oss-120b on Groq's free tier |
+| Turns by planner | llm 29, code 21, rules 5 |
+| Task success | 22/25 |
+| Needed one follow-up | 9 |
+| Diet or allergen violations | 0 |
+| Average tool calls per intent | 5.1 |
+| Latency per turn, median / p95 | 616 / 2104 ms |
+| Tokens in / out | 147,054 / 18,636 |
+| LLM cost, total | $0.0332 at list price |
+
+After the fixes, two of the three failed intents (5 and 24) and one that had fallen back to the rules (9) were run again, and all three passed. Intent 15 failed for the same reason as 5 and was not run again. The full set has not been repeated yet, because the free tier allows 100 requests a day.
 
 ### Failures found, and what changed
 
@@ -111,6 +126,16 @@ The first full run passed [37 of 40](evals/results/rules-before-fix.md).
 
 - **Intents 10 and 20** (soy-free Chinese food in Hyderabad, dessert under ₹150 in Mumbai): no restaurant matched, and Genie gave up with "Nothing fits". It now relaxes one wish at a time (time, then cuisine, then spice) and offers something close. The price limit and safety rules are never relaxed.
 - **Intent 34** (nut-free vegetarian dessert under ₹150 in Hyderabad): no open restaurant there sells *any* safe dish at that price. The agent now says so and names the cheapest safe dish. The eval was changed too: it checks the raw data for impossible requests and passes the agent only if it declines and adds nothing.
+
+The 40 intents did not catch everything. Trying the chat by hand found this one:
+
+- **Allergy mentioned too late.** With butter chicken in the cart, "I am allergic to dairy" was remembered for new dishes, but the old dish stayed and a "yes" ordered it. "No dairy please" was even read as a plain "no". Now every turn, and every preview, checks the whole cart again, removes what became unsafe and says why. Each case has a test.
+
+The first try with a real LLM (`openai/gpt-oss-120b`) failed too:
+
+- **Intent 3** (prawn curry, shellfish allergy, Chennai): the model saw the allergy, skipped the search and offered a "chicken curry" it had made up. When the user names food, code now runs the first search itself and gives the model the result. When nothing fits, code supplies real alternatives.
+- **Intents 5, 15 and 24:** the model listed alternatives without asking which one, or did not list them at all. Now code adds the list and the question when they are missing.
+- **Five turns fell back to the rules.** An earlier fix forced the search with `tool_choice`, and the provider returned an error whenever the model did not comply. Searching in code removed that error and saves one request per message.
 
 In 15 intents the exact dish is unsafe or not sold in that city (for example, no Biryani restaurant exists in Pune or Delhi). There the scripted user accepts the first alternative.
 
@@ -120,7 +145,7 @@ In 15 intents the exact dish is unsafe or not sold in that city (for example, no
 python -m pytest -q
 ```
 
-65 tests cover the rules, isolation between users, the confirmation flow under parallel calls, both MCP protocol generations, multi-turn chat, and a scripted hostile LLM that tries to order without consent, add allergens and go over budget. Set `TEST_DATABASE_URL` to run them on Postgres.
+77 tests cover the rules, isolation between users, the confirmation flow under parallel calls, both MCP protocol generations, multi-turn chat, allergies mentioned after a dish is already in the cart, and a scripted hostile LLM that tries to order without consent, add allergens and go over budget. Set `TEST_DATABASE_URL` to run them on Postgres.
 
 ## Feature status
 
@@ -129,9 +154,9 @@ python -m pytest -q
 | M1 | Auth and profile | Done |
 | M2 | Commerce API, ETA, lifecycle simulator, closed restaurants | Done |
 | M3 | MCP server, 8 typed tools, per-user token, confirmation flow | Done; tested with MCP Inspector and the official Python client |
-| M4 | Genie agent, multi-turn edits, one clarifying question, preview then yes | Done; LLM path tested only against a scripted fake model so far |
+| M4 | Genie agent, multi-turn edits, one clarifying question, preview then yes | Done; tested with `gpt-oss-120b` and with a scripted hostile model |
 | M5 | Guardrails in code | Done |
-| M6 | Evals | Done for the rule planner; LLM run pending |
+| M6 | Evals | Done: 40 intents with the rules, 25 with an LLM |
 | G1 | Streaming replies and tool trace | Done |
 | G2 | Preference memory ("my usual") | Done, one usual dish per user |
 | G3 | Live tracking in chat (SSE) | Done |
@@ -145,6 +170,8 @@ python -m pytest -q
 - MCP clients use a bearer token. There is no OAuth sign-in, so clients that accept only OAuth cannot connect.
 - `is_open` decides whether a restaurant can take orders. `open_hours` is shown but not enforced.
 - Without an exact location, delivery time is measured from the city centre.
+- The rule planner handles one dish per message ("a dosa and two idlis" needs two messages, or an LLM).
+- An allergy said in chat lasts for that chat. Put it in the profile to keep it.
 - The dataset tracks seven allergens. Others, such as fish, are matched against dish names only.
 
 ## Deploy (Render and Neon)
@@ -160,5 +187,6 @@ Without `DATABASE_URL` the app uses a file that Render deletes at every restart,
 | Tool | Used for |
 |---|---|
 | Claude (Opus 5.6) | Wrote the first complete version from the brief: backend, MCP server, agent, web app, tests, evals and these documents. It also ran the tests and evals and fixed what they found. |
+| Claude Code (Fable 5.2, Opus 5.6) | Reviewed the project against the brief. Found and fixed the late-allergy bug above, wrong argument types from an LLM ending the turn, and missed phrases such as "I can't eat eggs"; added tests for them and updated these documents. |
 
-**My own work on top of this** (filled in by Himanshu Varshney): _to be written: what I reviewed, changed, tested and deployed._
+**My own work on top of this** (filled in by Aryan Baranwal): _to be written: what I reviewed, changed, tested and deployed._

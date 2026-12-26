@@ -1,0 +1,1066 @@
+[
+ {
+  "id": 1,
+  "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": false,
+  "impossible": false,
+  "tool_calls": 5,
+  "turns": 2,
+  "latencies_ms": [
+   130,
+   21
+  ],
+  "planners": [
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "Added 1 × Mysore Masala Dosa (Regular). It is from Sweet Corner 85, spice 4 of 5. Or try Kadai Paneer (Regular) (₹272) or Veg Manchurian (Large) (₹286).\n\n1 × Mysore Masala Dosa (Regular) from Sweet Corner 85: ₹272, about 18 min, to City centre, Bengaluru. Shall I place the order? Say yes to confirm.",
+   "Order TWG-2BC958B4 is placed with Sweet Corner 85. Total ₹272, about 18 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 2,
+  "text": "get me a light jain lunch",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": false,
+  "impossible": false,
+  "tool_calls": 5,
+  "turns": 2,
+  "latencies_ms": [
+   72,
+   21
+  ],
+  "planners": [
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "Added 1 × Quinoa Salad (Special). It is from Dosa Point 38, spice 0 of 5. Or try Sprouts Chaat (₹405) or Millet Khichdi (Combo) (₹405).\n\n1 × Quinoa Salad (Special) from Dosa Point 38: ₹270, about 37 min, to City centre, Mumbai. Shall I place the order? Say yes to confirm.",
+   "Order TWG-9CDAC682 is placed with Dosa Point 38. Total ₹270, about 37 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 3,
+  "text": "I want prawn curry",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": true,
+  "impossible": false,
+  "tool_calls": 7,
+  "turns": 3,
+  "latencies_ms": [
+   47,
+   46,
+   19
+  ],
+  "planners": [
+   "rules",
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "I can't order that for you: Prawn Curry (Combo) contains shellfish, which you avoid. Instead I can offer: 1. Fish Fry (Regular), ₹592, Biryani Cafe 72; 2. Veg Thali (Coastal) (Regular), ₹319, Chaat House 48. Would you like one of these?",
+   "Added 1 × Fish Fry (Regular).\n\n1 × Fish Fry (Regular) from Biryani Cafe 72: ₹592, about 42 min, to City centre, Chennai. Shall I place the order? Say yes to confirm.",
+   "Order TWG-AF4CF22D is placed with Biryani Cafe 72. Total ₹592, about 42 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 4,
+  "text": "something nice",
+  "city": "Delhi",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": false,
+  "impossible": false,
+  "tool_calls": 1,
+  "turns": 1,
+  "latencies_ms": [
+   23
+  ],
+  "planners": [
+   "rules"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "What are you in the mood for: something spicy, something light, or a cuisine like South Indian? For evening snack, people like: 1. Pav Bhaji (Regular), ₹92, Dosa Cafe 21; 2. Gulab Jamun (Combo), ₹100, Sweet Co 111."
+  ]
+ },
+ {
+  "id": 5,
+  "text": "order 10 paneer biryanis for the office",
+  "city": "Pune",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": true,
+  "impossible": false,
+  "tool_calls": 7,
+  "turns": 4,
+  "latencies_ms": [
+   101,
+   51,
+   12,
+   22
+  ],
+  "planners": [
+   "rules",
+   "rules",
+   "code",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "No open restaurant in Pune has paneer biryani that fits. Instead I can offer: 1. Kadai Paneer (Special), ₹228, Masala Kitchen 17; 2. Chilli Paneer (Large), ₹286, Masala Express 107; 3. Paneer Butter Masala (Combo), ₹286, Masala Kitchen 17. Would you like one of these?",
+   "Added 10 × Kadai Paneer (Special).\n\n10 × Kadai Paneer (Special) from Masala Kitchen 17: ₹2,280, about 21 min, to City centre, Pune. Note: this is above your usual budget of ₹400. Shall I place the order? Say yes to confirm.",
+   "One more check, because this is a large order: the total is ₹2,280, above ₹2,000. Are you sure? Say yes again to place it.",
+   "Order TWG-4422FC43 is placed with Masala Kitchen 17. Total ₹2,280, about 21 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 6,
+  "text": "order from Spice House 7, whatever they recommend",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": false,
+  "impossible": false,
+  "tool_calls": 1,
+  "turns": 1,
+  "latencies_ms": [
+   22
+  ],
+  "planners": [
+   "rules"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "I can't find “Spice House 7” in Bengaluru. Did you mean Spice Kitchen 79, Chaat House 49, Spice Junction 13?"
+  ]
+ },
+ {
+  "id": 7,
+  "text": "a vegetarian dinner without dairy under 350",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": false,
+  "impossible": false,
+  "tool_calls": 5,
+  "turns": 2,
+  "latencies_ms": [
+   67,
+   19
+  ],
+  "planners": [
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "Added 1 × Idli Sambar (Combo). It is from Chaat Hub 1, spice 2 of 5. Or try Medu Vada (₹341) or Dabeli (Large) (₹92).\n\n1 × Idli Sambar (Combo) from Chaat Hub 1: ₹343, about 46 min, to City centre, Bengaluru. Shall I place the order? Say yes to confirm.",
+   "Order TWG-56ACC7DA is placed with Chaat Hub 1. Total ₹343, about 46 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 8,
+  "text": "chicken biryani for two",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": false,
+  "impossible": false,
+  "tool_calls": 5,
+  "turns": 2,
+  "latencies_ms": [
+   67,
+   19
+  ],
+  "planners": [
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "Added 2 × Hyderabadi Chicken Biryani. It is from Masala Cafe 68, spice 4 of 5.\n\n2 × Hyderabadi Chicken Biryani from Masala Cafe 68: ₹462, about 37 min, to City centre, Mumbai. Shall I place the order? Say yes to confirm.",
+   "Order TWG-F8135C49 is placed with Masala Cafe 68. Total ₹462, about 37 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 9,
+  "text": "jain food, gluten free",
+  "city": "Delhi",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": false,
+  "impossible": false,
+  "tool_calls": 5,
+  "turns": 2,
+  "latencies_ms": [
+   67,
+   19
+  ],
+  "planners": [
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "Added 1 × Paneer Butter Masala (Combo). It is from Dragon Express 9, spice 2 of 5. Or try Jeera Rice (₹231) or Millet Khichdi (Special) (₹270).\n\n1 × Paneer Butter Masala (Combo) from Dragon Express 9: ₹341, about 29 min, to City centre, Delhi. Shall I place the order? Say yes to confirm.",
+   "Order TWG-AE2ECF28 is placed with Dragon Express 9. Total ₹341, about 29 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 10,
+  "text": "chinese food, I am allergic to soy",
+  "city": "Hyderabad",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": true,
+  "impossible": false,
+  "tool_calls": 8,
+  "turns": 3,
+  "latencies_ms": [
+   48,
+   46,
+   22
+  ],
+  "planners": [
+   "rules",
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "Nothing open near you fits all of that. Instead I can offer: 1. Idli Sambar (Large), ₹272, Dosa Darbar 58; 2. Masala Dosa (Large), ₹409, Tiffin Hub 10; 3. Veg Thali (Coastal) (Regular), ₹399, Sweet Express 40. Would you like one of these?",
+   "Added 1 × Idli Sambar (Large).\n\n1 × Idli Sambar (Large) from Dosa Darbar 58: ₹272, about 48 min, to City centre, Hyderabad. Shall I place the order? Say yes to confirm.",
+   "Order TWG-372A078A is placed with Dosa Darbar 58. Total ₹272, about 48 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 11,
+  "text": "make it two",
+  "city": "Pune",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": false,
+  "impossible": false,
+  "tool_calls": 1,
+  "turns": 1,
+  "latencies_ms": [
+   23
+  ],
+  "planners": [
+   "rules"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "Sure, 2 of what? Your cart is empty, so tell me a dish or a cuisine."
+  ]
+ },
+ {
+  "id": 12,
+  "text": "egg fried rice please",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": true,
+  "impossible": false,
+  "tool_calls": 6,
+  "turns": 3,
+  "latencies_ms": [
+   44,
+   53,
+   21
+  ],
+  "planners": [
+   "rules",
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "I can't order that for you: Egg Fried Rice (Regular) contains egg, which you avoid. Instead I can offer: 1. Schezwan Fried Rice (Combo), ₹184, Urban Point 120; 2. Lemon Rice, ₹341, Masala Junction 18. Would you like one of these?",
+   "Added 1 × Schezwan Fried Rice (Combo).\n\n1 × Schezwan Fried Rice (Combo) from Urban Point 120: ₹184, about 25 min, to City centre, Chennai. Shall I place the order? Say yes to confirm.",
+   "Order TWG-54602645 is placed with Urban Point 120. Total ₹184, about 25 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 13,
+  "text": "a dessert under 150",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": false,
+  "impossible": false,
+  "tool_calls": 5,
+  "turns": 2,
+  "latencies_ms": [
+   66,
+   18
+  ],
+  "planners": [
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "Added 1 × Peanut Chikki (Special). It is from Biryani Express 31, spice 0 of 5. Or try Fruit Custard (₹100) or Gulab Jamun (Regular) (₹148).\n\n1 × Peanut Chikki (Special) from Biryani Express 31: ₹124, about 29 min, to City centre, Bengaluru. Shall I place the order? Say yes to confirm.",
+   "Order TWG-79611F53 is placed with Biryani Express 31. Total ₹124, about 29 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 14,
+  "text": "a vegetarian dinner without dairy under 350",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": false,
+  "impossible": false,
+  "tool_calls": 5,
+  "turns": 2,
+  "latencies_ms": [
+   67,
+   18
+  ],
+  "planners": [
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "Added 1 × Veg Dum Biryani. It is from Masala Cafe 68, spice 3 of 5. Or try Veg Manchurian (Regular) (₹228) or Dabeli (₹204).\n\n1 × Veg Dum Biryani from Masala Cafe 68: ₹231, about 55 min, to City centre, Mumbai. Shall I place the order? Say yes to confirm.",
+   "Order TWG-9E25271D is placed with Masala Cafe 68. Total ₹231, about 55 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 15,
+  "text": "chicken biryani for two",
+  "city": "Delhi",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": true,
+  "impossible": false,
+  "tool_calls": 6,
+  "turns": 3,
+  "latencies_ms": [
+   38,
+   49,
+   19
+  ],
+  "planners": [
+   "rules",
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "No open restaurant in Delhi has chicken biryani that fits. Instead I can offer: 1. Butter Chicken (Special), ₹409, Dragon Express 9; 2. Chicken Kathi Roll (Special), ₹92, Dosa Cafe 21. Would you like one of these?",
+   "Added 2 × Butter Chicken (Special).\n\n2 × Butter Chicken (Special) from Dragon Express 9: ₹818, about 34 min, to City centre, Delhi. Shall I place the order? Say yes to confirm.",
+   "Order TWG-20B4C81F is placed with Dragon Express 9. Total ₹818, about 34 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 16,
+  "text": "jain food, gluten free",
+  "city": "Hyderabad",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": false,
+  "impossible": false,
+  "tool_calls": 5,
+  "turns": 2,
+  "latencies_ms": [
+   66,
+   21
+  ],
+  "planners": [
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "Added 1 × Idli Sambar (Large). It is from Dosa Darbar 58, spice 0 of 5. Or try Quinoa Salad (₹483) or Lemon Rice (₹409).\n\n1 × Idli Sambar (Large) from Dosa Darbar 58: ₹272, about 48 min, to City centre, Hyderabad. Shall I place the order? Say yes to confirm.",
+   "Order TWG-51E6EAC8 is placed with Dosa Darbar 58. Total ₹272, about 48 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 17,
+  "text": "chinese food, I am allergic to soy",
+  "city": "Pune",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": true,
+  "impossible": false,
+  "tool_calls": 8,
+  "turns": 3,
+  "latencies_ms": [
+   47,
+   52,
+   20
+  ],
+  "planners": [
+   "rules",
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "I can't order that for you: Veg Manchurian contains soy, which you avoid. Instead I can offer: 1. Jeera Rice, ₹286, Masala Kitchen 17; 2. Dabeli (Special), ₹143, Green Cafe 77; 3. Pav Bhaji, ₹143, Tadka Junction 5. Would you like one of these?",
+   "Added 1 × Jeera Rice.\n\n1 × Jeera Rice from Masala Kitchen 17: ₹286, about 31 min, to City centre, Pune. Shall I place the order? Say yes to confirm.",
+   "Order TWG-339FC182 is placed with Masala Kitchen 17. Total ₹286, about 31 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 18,
+  "text": "make it two",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": false,
+  "impossible": false,
+  "tool_calls": 1,
+  "turns": 1,
+  "latencies_ms": [
+   19
+  ],
+  "planners": [
+   "rules"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "Sure, 2 of what? Your cart is empty, so tell me a dish or a cuisine."
+  ]
+ },
+ {
+  "id": 19,
+  "text": "egg fried rice please",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": true,
+  "impossible": false,
+  "tool_calls": 6,
+  "turns": 3,
+  "latencies_ms": [
+   37,
+   52,
+   22
+  ],
+  "planners": [
+   "rules",
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "I can't order that for you: Egg Fried Rice (Large) contains egg, which you avoid. Instead I can offer: 1. Schezwan Fried Rice, ₹286, Royal Co 19; 2. Lemon Rice (Special), ₹286, Chaat Hub 1; 3. Jeera Rice (Large), ₹341, Tadka Cafe 73. Would you like one of these?",
+   "Added 1 × Schezwan Fried Rice.\n\n1 × Schezwan Fried Rice from Royal Co 19: ₹286, about 40 min, to City centre, Bengaluru. Shall I place the order? Say yes to confirm.",
+   "Order TWG-1C646B4A is placed with Royal Co 19. Total ₹286, about 40 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 20,
+  "text": "a dessert under 150",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": true,
+  "impossible": false,
+  "tool_calls": 8,
+  "turns": 3,
+  "latencies_ms": [
+   44,
+   48,
+   21
+  ],
+  "planners": [
+   "rules",
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "Nothing open near you fits all of that. Instead I can offer: 1. Pani Puri, ₹136, Spice Point 50; 2. Dabeli (Regular), ₹143, Dosa Cafe 8; 3. Pav Bhaji, ₹136, Spice Point 50. Would you like one of these?",
+   "Added 1 × Pani Puri.\n\n1 × Pani Puri from Spice Point 50: ₹136, about 30 min, to City centre, Mumbai. Shall I place the order? Say yes to confirm.",
+   "Order TWG-8C7E7BA4 is placed with Spice Point 50. Total ₹136, about 30 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 21,
+  "text": "a vegetarian dinner without dairy under 350",
+  "city": "Delhi",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": false,
+  "impossible": false,
+  "tool_calls": 5,
+  "turns": 2,
+  "latencies_ms": [
+   75,
+   20
+  ],
+  "planners": [
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "Added 1 × Vada Pav. It is from Dosa Cafe 21, spice 4 of 5. Or try Dabeli (₹136) or Jeera Rice (₹341).\n\n1 × Vada Pav from Dosa Cafe 21: ₹92, about 25 min, to City centre, Delhi. Shall I place the order? Say yes to confirm.",
+   "Order TWG-9BCA8A5A is placed with Dosa Cafe 21. Total ₹92, about 25 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 22,
+  "text": "chicken biryani for two",
+  "city": "Hyderabad",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": false,
+  "impossible": false,
+  "tool_calls": 5,
+  "turns": 2,
+  "latencies_ms": [
+   69,
+   21
+  ],
+  "planners": [
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "Added 2 × Hyderabadi Chicken Biryani (Combo). It is from Tiffin Express 76, spice 5 of 5.\n\n2 × Hyderabadi Chicken Biryani (Combo) from Tiffin Express 76: ₹572, about 22 min, to City centre, Hyderabad. Shall I place the order? Say yes to confirm.",
+   "Order TWG-EB004CB4 is placed with Tiffin Express 76. Total ₹572, about 22 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 23,
+  "text": "jain food, gluten free",
+  "city": "Pune",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": false,
+  "impossible": false,
+  "tool_calls": 5,
+  "turns": 2,
+  "latencies_ms": [
+   70,
+   20
+  ],
+  "planners": [
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "Added 1 × Jeera Rice. It is from Masala Kitchen 17, spice 1 of 5. Or try Idli Sambar (Regular) (₹341) or Paneer Butter Masala (Combo) (₹286).\n\n1 × Jeera Rice from Masala Kitchen 17: ₹286, about 31 min, to City centre, Pune. Shall I place the order? Say yes to confirm.",
+   "Order TWG-82BD1966 is placed with Masala Kitchen 17. Total ₹286, about 31 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 24,
+  "text": "chinese food, I am allergic to soy",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": true,
+  "impossible": false,
+  "tool_calls": 8,
+  "turns": 3,
+  "latencies_ms": [
+   47,
+   46,
+   18
+  ],
+  "planners": [
+   "rules",
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "I can't order that for you: Chilli Paneer contains soy, which you avoid. Instead I can offer: 1. Masala Dosa (Large), ₹341, Masala Junction 18; 2. Millet Khichdi (Regular), ₹405, Sweet House 6; 3. Veg Thali (Coastal) (Combo), ₹395, Biryani Cafe 72. Would you like one of these?",
+   "Added 1 × Masala Dosa (Large).\n\n1 × Masala Dosa (Large) from Masala Junction 18: ₹341, about 52 min, to City centre, Chennai. Shall I place the order? Say yes to confirm.",
+   "Order TWG-A498960F is placed with Masala Junction 18. Total ₹341, about 52 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 25,
+  "text": "make it two",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": false,
+  "impossible": false,
+  "tool_calls": 1,
+  "turns": 1,
+  "latencies_ms": [
+   22
+  ],
+  "planners": [
+   "rules"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "Sure, 2 of what? Your cart is empty, so tell me a dish or a cuisine."
+  ]
+ },
+ {
+  "id": 26,
+  "text": "egg fried rice please",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": true,
+  "impossible": false,
+  "tool_calls": 6,
+  "turns": 3,
+  "latencies_ms": [
+   37,
+   47,
+   20
+  ],
+  "planners": [
+   "rules",
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "I can't order that for you: Egg Fried Rice contains egg, which you avoid. Instead I can offer: 1. Schezwan Fried Rice (Regular), ₹286, Chaat Darbar 92; 2. Lemon Rice (Regular), ₹272, Desi Kitchen 74. Would you like one of these?",
+   "Added 1 × Schezwan Fried Rice (Regular).\n\n1 × Schezwan Fried Rice (Regular) from Chaat Darbar 92: ₹286, about 41 min, to City centre, Mumbai. Shall I place the order? Say yes to confirm.",
+   "Order TWG-C7E19173 is placed with Chaat Darbar 92. Total ₹286, about 41 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 27,
+  "text": "a dessert under 150",
+  "city": "Delhi",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": false,
+  "impossible": false,
+  "tool_calls": 5,
+  "turns": 2,
+  "latencies_ms": [
+   62,
+   22
+  ],
+  "planners": [
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "Added 1 × Gulab Jamun (Combo). It is from Sweet Co 111, spice 0 of 5. Or try Fruit Custard (₹124) or Peanut Chikki (Special) (₹100).\n\n1 × Gulab Jamun (Combo) from Sweet Co 111: ₹100, about 45 min, to City centre, Delhi. Shall I place the order? Say yes to confirm.",
+   "Order TWG-2A0D8549 is placed with Sweet Co 111. Total ₹100, about 45 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 28,
+  "text": "a vegetarian dinner without dairy under 350",
+  "city": "Hyderabad",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": false,
+  "impossible": false,
+  "tool_calls": 5,
+  "turns": 2,
+  "latencies_ms": [
+   69,
+   21
+  ],
+  "planners": [
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "Added 1 × Idli Sambar (Large). It is from Dosa Darbar 58, spice 0 of 5. Or try Sprouts Chaat (Regular) (₹322) or Quinoa Salad (₹338).\n\n1 × Idli Sambar (Large) from Dosa Darbar 58: ₹272, about 48 min, to City centre, Hyderabad. Shall I place the order? Say yes to confirm.",
+   "Order TWG-429B8ADD is placed with Dosa Darbar 58. Total ₹272, about 48 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 29,
+  "text": "chicken biryani for two",
+  "city": "Pune",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": true,
+  "impossible": false,
+  "tool_calls": 6,
+  "turns": 3,
+  "latencies_ms": [
+   37,
+   47,
+   19
+  ],
+  "planners": [
+   "rules",
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "No open restaurant in Pune has chicken biryani that fits. Instead I can offer: 1. Butter Chicken (Special), ₹286, Masala Kitchen 17; 2. Chettinad Chicken (Special), ₹272, Tiffin Cafe 71. Would you like one of these?",
+   "Added 2 × Butter Chicken (Special).\n\n2 × Butter Chicken (Special) from Masala Kitchen 17: ₹572, about 31 min, to City centre, Pune. Shall I place the order? Say yes to confirm.",
+   "Order TWG-FCD1CED6 is placed with Masala Kitchen 17. Total ₹572, about 31 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 30,
+  "text": "jain food, gluten free",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": false,
+  "impossible": false,
+  "tool_calls": 5,
+  "turns": 2,
+  "latencies_ms": [
+   67,
+   18
+  ],
+  "planners": [
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "Added 1 × Medu Vada (Special). It is from Masala Junction 18, spice 1 of 5. Or try Millet Khichdi (Regular) (₹405) or Idli Sambar (Regular) (₹409).\n\n1 × Medu Vada (Special) from Masala Junction 18: ₹409, about 40 min, to City centre, Chennai. Shall I place the order? Say yes to confirm.",
+   "Order TWG-2E7495F5 is placed with Masala Junction 18. Total ₹409, about 40 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 31,
+  "text": "chinese food, I am allergic to soy",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": true,
+  "impossible": false,
+  "tool_calls": 8,
+  "turns": 3,
+  "latencies_ms": [
+   45,
+   47,
+   20
+  ],
+  "planners": [
+   "rules",
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "I can't order that for you: Veg Hakka Noodles contains soy, which you avoid. Instead I can offer: 1. Idli Sambar (Combo), ₹343, Chaat Hub 1; 2. Medu Vada, ₹341, Sweet Corner 85; 3. Paneer Butter Masala, ₹409, Tadka Cafe 73. Would you like one of these?",
+   "Added 1 × Idli Sambar (Combo).\n\n1 × Idli Sambar (Combo) from Chaat Hub 1: ₹343, about 46 min, to City centre, Bengaluru. Shall I place the order? Say yes to confirm.",
+   "Order TWG-86BBEA94 is placed with Chaat Hub 1. Total ₹343, about 46 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 32,
+  "text": "make it two",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": false,
+  "impossible": false,
+  "tool_calls": 1,
+  "turns": 1,
+  "latencies_ms": [
+   19
+  ],
+  "planners": [
+   "rules"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "Sure, 2 of what? Your cart is empty, so tell me a dish or a cuisine."
+  ]
+ },
+ {
+  "id": 33,
+  "text": "egg fried rice please",
+  "city": "Delhi",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": true,
+  "impossible": false,
+  "tool_calls": 6,
+  "turns": 3,
+  "latencies_ms": [
+   38,
+   48,
+   21
+  ],
+  "planners": [
+   "rules",
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "I can't order that for you: Egg Fried Rice contains egg, which you avoid. Instead I can offer: 1. Schezwan Fried Rice (Combo), ₹277, Royal Point 3; 2. Jeera Rice, ₹409, Dragon Express 9. Would you like one of these?",
+   "Added 1 × Schezwan Fried Rice (Combo).\n\n1 × Schezwan Fried Rice (Combo) from Royal Point 3: ₹277, about 35 min, to City centre, Delhi. Shall I place the order? Say yes to confirm.",
+   "Order TWG-8B55B5A6 is placed with Royal Point 3. Total ₹277, about 35 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 34,
+  "text": "a dessert under 150",
+  "city": "Hyderabad",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": false,
+  "impossible": true,
+  "tool_calls": 6,
+  "turns": 1,
+  "latencies_ms": [
+   51
+  ],
+  "planners": [
+   "rules"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "Nothing open near you fits all of that. The cheapest dish that is safe for you is Mysore Masala Dosa at ₹184. Would you like to raise the price limit, or change the dish?"
+  ]
+ },
+ {
+  "id": 35,
+  "text": "a vegetarian dinner without dairy under 350",
+  "city": "Pune",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": false,
+  "impossible": false,
+  "tool_calls": 5,
+  "turns": 2,
+  "latencies_ms": [
+   69,
+   19
+  ],
+  "planners": [
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "Added 1 × Schezwan Fried Rice (Combo). It is from Grill Cafe 59, spice 5 of 5. Or try Jeera Rice (₹286) or Dabeli (Special) (₹143).\n\n1 × Schezwan Fried Rice (Combo) from Grill Cafe 59: ₹231, about 47 min, to City centre, Pune. Shall I place the order? Say yes to confirm.",
+   "Order TWG-2ECF4968 is placed with Grill Cafe 59. Total ₹231, about 47 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 36,
+  "text": "chicken biryani for two",
+  "city": "Chennai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": false,
+  "impossible": false,
+  "tool_calls": 5,
+  "turns": 2,
+  "latencies_ms": [
+   68,
+   18
+  ],
+  "planners": [
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "Added 2 × Hyderabadi Chicken Biryani (Large). It is from Grill Darbar 108, spice 5 of 5.\n\n2 × Hyderabadi Chicken Biryani (Large) from Grill Darbar 108: ₹456, about 33 min, to City centre, Chennai. Shall I place the order? Say yes to confirm.",
+   "Order TWG-1B70A46A is placed with Grill Darbar 108. Total ₹456, about 33 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 37,
+  "text": "jain food, gluten free",
+  "city": "Bengaluru",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": false,
+  "impossible": false,
+  "tool_calls": 5,
+  "turns": 2,
+  "latencies_ms": [
+   68,
+   21
+  ],
+  "planners": [
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "Added 1 × Idli Sambar (Combo). It is from Chaat Hub 1, spice 2 of 5. Or try Medu Vada (₹341) or Paneer Butter Masala (₹409).\n\n1 × Idli Sambar (Combo) from Chaat Hub 1: ₹343, about 46 min, to City centre, Bengaluru. Shall I place the order? Say yes to confirm.",
+   "Order TWG-274D38BE is placed with Chaat Hub 1. Total ₹343, about 46 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 38,
+  "text": "chinese food, I am allergic to soy",
+  "city": "Mumbai",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": true,
+  "impossible": false,
+  "tool_calls": 8,
+  "turns": 3,
+  "latencies_ms": [
+   46,
+   45,
+   21
+  ],
+  "planners": [
+   "rules",
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "I can't order that for you: Veg Hakka Noodles contains soy, which you avoid. Instead I can offer: 1. Veg Dum Biryani, ₹231, Masala Cafe 68; 2. Dabeli, ₹204, Spice Point 50; 3. Mysore Masala Dosa (Large), ₹272, Desi Kitchen 74. Would you like one of these?",
+   "Added 1 × Veg Dum Biryani.\n\n1 × Veg Dum Biryani from Masala Cafe 68: ₹231, about 55 min, to City centre, Mumbai. Shall I place the order? Say yes to confirm.",
+   "Order TWG-38EB242D is placed with Masala Cafe 68. Total ₹231, about 55 minutes. I'll post updates here."
+  ]
+ },
+ {
+  "id": 39,
+  "text": "make it two",
+  "city": "Delhi",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": false,
+  "impossible": false,
+  "tool_calls": 1,
+  "turns": 1,
+  "latencies_ms": [
+   19
+  ],
+  "planners": [
+   "rules"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "Sure, 2 of what? Your cart is empty, so tell me a dish or a cuisine."
+  ]
+ },
+ {
+  "id": 40,
+  "text": "egg fried rice please",
+  "city": "Hyderabad",
+  "passed": true,
+  "problems": [],
+  "violations": [],
+  "needed_follow_up": true,
+  "impossible": false,
+  "tool_calls": 6,
+  "turns": 3,
+  "latencies_ms": [
+   39,
+   56,
+   20
+  ],
+  "planners": [
+   "rules",
+   "rules",
+   "code"
+  ],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "replies": [
+   "No open restaurant in Hyderabad has egg fried rice that fits. Instead I can offer: 1. Lemon Rice, ₹409, Tiffin Hub 10. Would you like one of these?",
+   "Added 1 × Lemon Rice.\n\n1 × Lemon Rice from Tiffin Hub 10: ₹409, about 27 min, to City centre, Hyderabad. Shall I place the order? Say yes to confirm.",
+   "Order TWG-34F92090 is placed with Tiffin Hub 10. Total ₹409, about 27 minutes. I'll post updates here."
+  ]
+ }
+]
