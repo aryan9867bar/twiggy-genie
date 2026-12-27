@@ -189,4 +189,6 @@ Without `DATABASE_URL` the app uses a file that Render deletes at every restart,
 | Claude (Opus 5.6) | Wrote the first complete version from the brief: backend, MCP server, agent, web app, tests, evals and these documents. It also ran the tests and evals and fixed what they found. |
 | Claude Code (Fable 5.2, Opus 5.6) | Reviewed the project against the brief. Found and fixed the late-allergy bug above, wrong argument types from an LLM ending the turn, and missed phrases such as "I can't eat eggs"; added tests for them and updated these documents. |
 
-**My own work on top of this** (filled in by Aryan Baranwal): 
+**My own work on top of this** (filled in by Aryan Baranwal): Twiggy Genie: order food by chat, in its web app or any MCP client, with diet and allergy rules enforced in code.
+Built with FastAPI, the MCP SDK, Postgres and an LLM with a rule-based fallback; orders need a single-use confirmation id.
+Next: OAuth sign-in for MCP clients, group orders, and evals on new phrasings.
