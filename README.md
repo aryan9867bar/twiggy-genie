@@ -103,22 +103,22 @@ These numbers are for the **rule planner, with no LLM**. That is why latency is 
 
 ### Result with an LLM
 
-The first 25 intents, **before** the last round of fixes described below:
+The first 25 intents, on the final code:
 
 | Metric | Result |
 |---|---|
-| Date | 2026-12-26 |
+| Date | 2026-12-27 |
 | Model | openai/gpt-oss-120b on Groq's free tier |
-| Turns by planner | llm 29, code 21, rules 5 |
-| Task success | 22/25 |
-| Needed one follow-up | 9 |
+| Turns by planner | llm 35, code 21 |
+| Task success | 25/25 |
+| Needed one follow-up | 10 |
 | Diet or allergen violations | 0 |
-| Average tool calls per intent | 5.1 |
-| Latency per turn, median / p95 | 616 / 2104 ms |
-| Tokens in / out | 147,054 / 18,636 |
+| Average tool calls per intent | 5.3 |
+| Latency per turn, median / p95 | 654 / 1616 ms |
+| Tokens in / out | 145,506 / 19,022 |
 | LLM cost, total | $0.0332 at list price |
 
-After the fixes, two of the three failed intents (5 and 24) and one that had fallen back to the rules (9) were run again, and all three passed. Intent 15 failed for the same reason as 5 and was not run again. The full set has not been repeated yet, because the free tier allows 100 requests a day.
+The run on the day before, before the last fixes, passed [22 of 25](evals/results/llm-before-fix.md). Those fixes were made for the intents that had failed, so 25/25 shows that they work. It is one run, and a model can answer differently next time. Intents 26 to 40 were not run with the LLM, because the free tier allows 100 requests a day.
 
 ### Failures found, and what changed
 
@@ -189,4 +189,4 @@ Without `DATABASE_URL` the app uses a file that Render deletes at every restart,
 | Claude (Opus 5.6) | Wrote the first complete version from the brief: backend, MCP server, agent, web app, tests, evals and these documents. It also ran the tests and evals and fixed what they found. |
 | Claude Code (Fable 5.2, Opus 5.6) | Reviewed the project against the brief. Found and fixed the late-allergy bug above, wrong argument types from an LLM ending the turn, and missed phrases such as "I can't eat eggs"; added tests for them and updated these documents. |
 
-**My own work on top of this** (filled in by Aryan Baranwal): _to be written: what I reviewed, changed, tested and deployed._
+**My own work on top of this** (filled in by Aryan Baranwal): I set up the GitHub repo, the Neon database, the Groq key and the Render deployment, and had the project checked against the brief before and after going live.
