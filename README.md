@@ -189,4 +189,4 @@ Without `DATABASE_URL` the app uses a file that Render deletes at every restart,
 | Claude (Opus 5.6) | Wrote the first complete version from the brief: backend, MCP server, agent, web app, tests, evals and these documents. It also ran the tests and evals and fixed what they found. |
 | Claude Code (Fable 5.2, Opus 5.6) | Reviewed the project against the brief. Found and fixed the late-allergy bug above, wrong argument types from an LLM ending the turn, and missed phrases such as "I can't eat eggs"; added tests for them and updated these documents. |
 
-**My own work on top of this** (filled in by Aryan Baranwal): I set up the GitHub repo, the Neon database, the Groq key and the Render deployment, and had the project checked against the brief before and after going live.
+**My own work on top of this** (filled in by Aryan Baranwal): 
